@@ -41,8 +41,8 @@ Rather than teaching Java through documentation, JVM Explorer lets you observe t
            ▼
 ┌─────────────────────────────────────────────────────┐
 │                  Spring Boot Backend                 │
-│  Auth  │  Compiler  │  Sandbox  │  Instrumentation  │
-│  JWT   │  Javac API │  Process  │  MXBeans          │
+│  Compiler  │  Sandbox  │  Instrumentation  │
+│  Javac API │  Process  │  MXBeans          │
 └──────────┬──────────────────────────────────────────┘
            │ JDBC
            ▼
@@ -82,7 +82,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser. Register an account, then write and run Java code.
+Open http://localhost:5173 in your browser. Write and run Java code — no account required.
 
 ---
 
@@ -129,7 +129,6 @@ Share code snippets with permalinks, browse the public gallery, and load example
 jvm-explorer/
 ├── backend/                  # Spring Boot 3.4 + Java 21
 │   ├── src/main/java/com/jvmexplorer/
-│   │   ├── auth/             # JWT authentication
 │   │   ├── compilation/      # In-memory Java compiler
 │   │   ├── config/           # WebSocket, Security, Rate limiting
 │   │   ├── execution/        # Sandboxed code execution
@@ -159,8 +158,6 @@ jvm-explorer/
 
 | Method | Path | Description |
 |--------|------|-------------|
-| POST | `/auth/register` | Register a new user |
-| POST | `/auth/login` | Login and get JWT |
 | POST | `/api/compile` | Compile Java source code |
 | POST | `/api/execute` | Compile and run Java code |
 | POST | `/api/bytecode` | Disassemble to bytecode |
@@ -178,7 +175,7 @@ WebSocket endpoint: `/ws` (STOMP)
 | Layer | Technology |
 |-------|-----------|
 | Language | Java 21, TypeScript |
-| Backend | Spring Boot 3.4, Spring Security, Spring WebSocket |
+| Backend | Spring Boot 3.4, Spring WebSocket |
 | Frontend | React 19, Monaco Editor, Zustand, STOMP.js |
 | Database | PostgreSQL 16, Flyway |
 | Infrastructure | Docker, AWS ECS Fargate, RDS, ALB, Terraform |

@@ -8,5 +8,4 @@ import java.util.Optional;
 public interface SnippetRepository extends JpaRepository<Snippet, Long> {
     List<Snippet> findByIsPublicTrueOrderByCreatedAtDesc();
     Optional<Snippet> findByShareId(String shareId);
-    List<Snippet> findByUserIdOrderByCreatedAtDesc(Long userId);
 }

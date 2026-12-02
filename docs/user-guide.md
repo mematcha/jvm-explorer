@@ -2,9 +2,9 @@
 
 ## Getting Started
 
-### 1. Create an Account
+### 1. Open the app
 
-Open JVM Explorer and click **Register**. Enter a username, email, and password. After registration, you're automatically logged in.
+Open JVM Explorer. The editor is ready immediately — no account required.
 
 ### 2. Write Code
 

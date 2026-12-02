@@ -216,11 +216,10 @@ Ensure the frontend `VITE_WS_URL` matches the backend URL. For development, both
 
 ```
 com.jvmexplorer/
-├── auth/          # JWT authentication
 ├── compilation/   # Java Compiler API
 ├── config/        # WebSocket, Security, Filters
 ├── execution/     # Sandboxed execution
 ├── instrumentation/ # MXBean monitoring
-├── user/          # User & Snippet entities
+├── user/          # Snippet sharing
 └── ws/            # WebSocket engine
 ```

@@ -1,7 +1,6 @@
 package com.jvmexplorer.user;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,10 +17,8 @@ public class SnippetController {
     }
 
     @PostMapping
-    public ResponseEntity<Snippet> share(@RequestBody ShareRequest request,
-                                          Authentication auth) {
+    public ResponseEntity<Snippet> share(@RequestBody ShareRequest request) {
         var snippet = new Snippet();
-        snippet.setUserId(Long.parseLong(auth.getName()));
         snippet.setTitle(request.title());
         snippet.setCode(request.code());
         snippet.setPublic(request.isPublic());
@@ -41,11 +38,5 @@ public class SnippetController {
         return snippetRepository.findByShareId(shareId)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
-    }
-
-    @GetMapping("/mine")
-    public ResponseEntity<List<Snippet>> getMine(Authentication auth) {
-        return ResponseEntity.ok(
-                snippetRepository.findByUserIdOrderByCreatedAtDesc(Long.parseLong(auth.getName())));
     }
 }

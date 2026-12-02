@@ -1,63 +1,17 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import MonacoEditor from '@monaco-editor/react';
 import { useStore } from '../stores/appStore';
 import { api } from '../services/api';
-import { ShareDialog } from './ShareDialog';
-
-const TEMPLATES: Record<string, string> = {
-  'Hello World': `public class Main {
-    public static void main(String[] args) {
-        System.out.println("Hello, JVM Explorer!");
-    }
-}`,
-  'HashMap Demo': `import java.util.*;
-public class Main {
-    public static void main(String[] args) {
-        var map = new HashMap<String, Integer>();
-        map.put("one", 1);
-        map.put("two", 2);
-        map.put("three", 3);
-        System.out.println("HashMap: " + map);
-    }
-}`,
-  'Thread Demo': `public class Main {
-    public static void main(String[] args) throws Exception {
-        var t1 = new Thread(() -> {
-            for (int i = 0; i < 5; i++) System.out.println("Thread 1: " + i);
-        });
-        var t2 = new Thread(() -> {
-            for (int i = 0; i < 5; i++) System.out.println("Thread 2: " + i);
-        });
-        t1.start(); t2.start();
-        t1.join(); t2.join();
-        System.out.println("Done");
-    }
-}`,
-  'GC Demo': `import java.util.*;
-public class Main {
-    public static void main(String[] args) throws Exception {
-        var list = new ArrayList<byte[]>();
-        for (int i = 0; i < 10; i++) {
-            list.add(new byte[10_000_000]);
-            System.out.println("Allocated 10MB...");
-            Thread.sleep(200);
-        }
-        list.clear();
-        System.gc();
-        System.out.println("GC triggered");
-        Thread.sleep(1000);
-    }
-}`,
-};
 
 export function CodeEditor() {
   const code = useStore((s) => s.code);
+  const activePath = useStore((s) => s.activePath);
   const setCode = useStore((s) => s.setCode);
   const setCompilationResult = useStore((s) => s.setCompilationResult);
   const setExecutionResult = useStore((s) => s.setExecutionResult);
 
   const className = code.match(/public\s+(?:class|record)\s+(\w+)/)?.[1] || 'Main';
-  const [showShare, setShowShare] = useState(false);
+  const fileName = activePath.split('/').pop() || activePath;
 
   const handleRun = useCallback(async () => {
     const compileResult = await api.compile(className, code);
@@ -71,11 +25,7 @@ export function CodeEditor() {
   return (
     <div className="code-editor-panel">
       <div className="editor-toolbar">
-        <select onChange={(e) => { const t = TEMPLATES[e.target.value]; if (t) setCode(t); }}>
-          <option value="">Templates</option>
-          {Object.keys(TEMPLATES).map((n) => <option key={n} value={n}>{n}</option>)}
-        </select>
-        <button className="share-btn" onClick={() => setShowShare(true)}>Share</button>
+        <span className="editor-filename" title={activePath}>{fileName}</span>
         <button className="run-btn" onClick={handleRun}>▶ Run</button>
       </div>
       <div className="editor-container">
@@ -86,7 +36,6 @@ export function CodeEditor() {
           options={{ minimap: { enabled: false }, fontSize: 14, lineNumbers: 'on', scrollBeyondLastLine: false, automaticLayout: true }}
         />
       </div>
-      {showShare && <ShareDialog onClose={() => setShowShare(false)} />}
     </div>
   );
 }

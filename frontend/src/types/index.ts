@@ -1,16 +1,3 @@
-export interface User {
-  id: number;
-  username: string;
-  email: string;
-  displayName?: string;
-}
-
-export interface AuthResponse {
-  token: string;
-  username: string;
-  email: string;
-}
-
 export interface JvmSnapshot {
   heap: HeapSnapshot;
   threads: ThreadSnapshot[];

@@ -14,3 +14,5 @@ terraform.tfstate*
 *.iml
 .idea/
 .vscode/
+.cglass/
+.agents/

@@ -6,12 +6,10 @@ const WS_URL = import.meta.env.VITE_WS_URL || 'http://localhost:8080/ws';
 let client: Client | null = null;
 
 export function connectWebSocket() {
-  const token = localStorage.getItem('token');
   if (client?.connected) return;
 
   client = new Client({
     brokerURL: WS_URL.replace(/^http/, 'ws'),
-    connectHeaders: token ? { Authorization: `Bearer ${token}` } : {},
     onConnect: () => {
       useStore.getState().setConnected(true);
 

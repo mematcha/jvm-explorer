@@ -2,54 +2,7 @@
 
 Base URL: `http://localhost:8080` (development) or `https://api.yourdomain.com` (production)
 
-Authentication: Bearer token in `Authorization` header.
-
----
-
-## Authentication
-
-### Register
-
-```http
-POST /auth/register
-Content-Type: application/json
-
-{
-  "username": "alice",
-  "email": "alice@example.com",
-  "password": "securepass123"
-}
-```
-
-Response `200`:
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "username": "alice",
-  "email": "alice@example.com"
-}
-```
-
-### Login
-
-```http
-POST /auth/login
-Content-Type: application/json
-
-{
-  "username": "alice",
-  "password": "securepass123"
-}
-```
-
-Response `200`:
-```json
-{
-  "token": "eyJhbGciOiJIUzI1NiJ9...",
-  "username": "alice",
-  "email": "alice@example.com"
-}
-```
+The API is open — no authentication required.
 
 ---
 
@@ -60,7 +13,6 @@ Response `200`:
 ```http
 POST /api/compile
 Content-Type: application/json
-Authorization: Bearer <token>
 
 {
   "className": "Main",
@@ -87,7 +39,6 @@ Response `200`:
 ```http
 POST /api/execute
 Content-Type: application/json
-Authorization: Bearer <token>
 
 {
   "className": "Main",
@@ -118,7 +69,6 @@ Response `200`:
 ```http
 POST /api/bytecode
 Content-Type: application/json
-Authorization: Bearer <token>
 
 {
   "className": "Main",
@@ -148,7 +98,6 @@ Response `200`:
 
 ```http
 GET /api/instrumentation/snapshot
-Authorization: Bearer <token>
 ```
 
 Response `200`:
@@ -197,7 +146,6 @@ Response `200`:
 ```http
 POST /api/snippets
 Content-Type: application/json
-Authorization: Bearer <token>
 
 {
   "title": "Hello World",
@@ -216,13 +164,6 @@ GET /api/snippets/public
 
 ```http
 GET /api/snippets/share/abc12345
-```
-
-### List My Snippets
-
-```http
-GET /api/snippets/mine
-Authorization: Bearer <token>
 ```
 
 ---

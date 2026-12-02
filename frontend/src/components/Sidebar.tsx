@@ -1,3 +1,4 @@
+import { useRef, useState, type PointerEvent } from 'react';
 import { FileTree } from './FileTree';
 
 export type SidebarPanel = 'files' | 'ai' | 'notes' | null;
@@ -15,8 +16,29 @@ export function Sidebar({
   active: SidebarPanel;
   onSelect: (panel: SidebarPanel) => void;
 }) {
+  const [width, setWidth] = useState(240);
+  const drag = useRef<{ x: number; width: number; max: number } | null>(null);
   const toggle = (panel: Exclude<SidebarPanel, null>) => {
     onSelect(active === panel ? null : panel);
+  };
+
+  const onDragStart = (event: PointerEvent<HTMLDivElement>) => {
+    drag.current = { x: event.clientX, width, max: window.innerWidth / 2 };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onDragMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current) return;
+    const next = drag.current.width + (event.clientX - drag.current.x);
+    const min = Math.min(200, drag.current.max);
+    setWidth(Math.min(drag.current.max, Math.max(min, next)));
+  };
+
+  const onDragEnd = (event: PointerEvent<HTMLDivElement>) => {
+    drag.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
   };
 
   return (
@@ -57,7 +79,7 @@ export function Sidebar({
         </button>
       </nav>
       {active && (
-        <section className="sidebar-panel" aria-label={PANEL_TITLE[active]}>
+        <section className="sidebar-panel" style={{ width }} aria-label={PANEL_TITLE[active]}>
           <header className="sidebar-panel-header">
             <h2>{PANEL_TITLE[active]}</h2>
             <button
@@ -74,6 +96,17 @@ export function Sidebar({
             {active === 'files' && <FileTree />}
           </div>
         </section>
+      )}
+      {active && (
+        <div
+          className="drag-handle"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize sidebar"
+          onPointerDown={onDragStart}
+          onPointerMove={onDragMove}
+          onPointerUp={onDragEnd}
+        />
       )}
     </aside>
   );

@@ -1,6 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import App from '../App';
+
+function renderApp(path = '/java') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/:language" element={<App />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
 
 vi.mock('../services/websocket', () => ({
   connectWebSocket: vi.fn(),
@@ -17,8 +28,15 @@ describe('App', () => {
   });
 
   it('opens the editor without login', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: 'JVM Explorer' })).toBeInTheDocument();
+    renderApp();
+    expect(screen.getByRole('button', { name: 'Lang Explorer' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Python' })).toHaveAttribute('href', '/python');
+    expect(screen.getByRole('link', { name: 'C++' })).toHaveAttribute('href', '/cpp');
+    expect(screen.getByRole('link', { name: 'Java' })).toHaveAttribute('href', '/java');
+    expect(screen.getByRole('link', { name: 'C#' })).toHaveAttribute('href', '/csharp');
+    expect(screen.getByRole('link', { name: 'Go' })).toHaveAttribute('href', '/go');
+    expect(screen.getByRole('link', { name: 'Rust' })).toHaveAttribute('href', '/rust');
+    expect(screen.getAllByRole('tooltip', { name: 'Coming Soon' })).toHaveLength(5);
     expect(screen.getByText('Main.java')).toBeInTheDocument();
     expect(screen.getByText('▶ Run')).toBeInTheDocument();
 
@@ -38,7 +56,7 @@ describe('App', () => {
   });
 
   it('shows a collapsible sidebar with AI and Notes', () => {
-    render(<App />);
+    renderApp();
 
     expect(screen.getByRole('button', { name: 'Bytecode' })).toBeInTheDocument();
     expect(screen.queryByText('Gallery')).not.toBeInTheDocument();

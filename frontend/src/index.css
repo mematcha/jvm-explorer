@@ -36,15 +36,126 @@ html, body, #root {
   padding: 0.75rem 1.5rem;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 3;
 }
 
 .app-header h1 {
   font-size: 1.1rem;
   font-weight: 600;
-  flex: 1;
 }
 
-.app-header button {
+.brand-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.brand-link:hover,
+.brand-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.about {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 5rem;
+}
+
+.about-kicker {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.about h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  max-width: 22ch;
+}
+
+.about-lead {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.about section {
+  margin-top: 2.25rem;
+}
+
+.about h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.about p,
+.about li {
+  color: var(--text);
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.about ul {
+  padding-left: 1.15rem;
+}
+
+.about li + li {
+  margin-top: 0.4rem;
+}
+
+.about a {
+  color: var(--accent);
+}
+
+.lang-config {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+}
+
+.lang-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lang-dot {
+  color: var(--text-secondary);
+}
+
+.lang-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.lang-btn:hover,
+.lang-btn:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.clear-btn {
   background: none;
   border: 1px solid var(--border);
   color: var(--text-secondary);
@@ -54,7 +165,7 @@ html, body, #root {
   font-size: 0.85rem;
 }
 
-.app-header button:hover {
+.clear-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -130,8 +241,17 @@ html, body, #root {
 .sidebar-btn:hover .rail-tip,
 .sidebar-btn:focus-visible .rail-tip,
 .sidebar-collapse:hover .rail-tip,
-.sidebar-collapse:focus-visible .rail-tip {
+.sidebar-collapse:focus-visible .rail-tip,
+.lang-btn:hover .rail-tip,
+.lang-btn:focus-visible .rail-tip {
   opacity: 1;
+}
+
+.lang-btn .lang-tip {
+  top: calc(100% + 6px);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
 }
 
 .sidebar-btn:hover {
@@ -150,11 +270,11 @@ html, body, #root {
 }
 
 .sidebar-panel {
-  width: 240px;
   display: flex;
   flex-direction: column;
   border-left: 1px solid var(--border);
   min-width: 0;
+  height: 100%;
 }
 
 .sidebar-panel-header {
@@ -316,6 +436,12 @@ svg.file-tree-chevron.expanded {
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+.lang-pending {
+  margin: auto;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .results-dock {

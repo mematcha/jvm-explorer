@@ -1,12 +1,13 @@
 import { useRef, useState, type PointerEvent } from 'react';
 import { FileTree } from './FileTree';
 
-export type SidebarPanel = 'files' | 'ai' | 'notes' | null;
+export type SidebarPanel = 'files' | 'ai' | 'notes' | 'generate' | null;
 
 const PANEL_TITLE: Record<Exclude<SidebarPanel, null>, string> = {
   files: 'Files',
   ai: 'AI',
   notes: 'Notes',
+  generate: 'Generate',
 };
 
 export function Sidebar({
@@ -77,6 +78,17 @@ export function Sidebar({
           <NoteIcon />
           <span className="rail-tip" role="tooltip">Notes</span>
         </button>
+        <button
+          type="button"
+          className={active === 'generate' ? 'sidebar-btn active' : 'sidebar-btn'}
+          aria-label="Generate"
+          aria-pressed={active === 'generate'}
+          aria-expanded={active === 'generate'}
+          onClick={() => toggle('generate')}
+        >
+          <GenerateIcon />
+          <span className="rail-tip" role="tooltip">Generate</span>
+        </button>
       </nav>
       {active && (
         <section className="sidebar-panel" style={{ width }} aria-label={PANEL_TITLE[active]}>
@@ -133,6 +145,15 @@ function GeminiSparkleIcon() {
         fill="currentColor"
         d="M12 1.5c.2 4.4 2.2 7.6 10.5 10.5C14.2 15 12.2 18.1 12 22.5 11.8 18.1 9.8 15 1.5 12 9.8 9.1 11.8 5.9 12 1.5Z"
       />
+    </svg>
+  );
+}
+
+function GenerateIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none">
+      <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" d="M12 3.5v3.2M12 17.3V20.5M3.5 12h3.2M17.3 12h3.2M6.2 6.2l2.2 2.2M15.6 15.6l2.2 2.2M17.8 6.2l-2.2 2.2M8.4 15.6l-2.2 2.2" />
+      <circle cx="12" cy="12" r="2.1" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }

@@ -1,10 +1,10 @@
 export default function About() {
   return (
     <main className="about">
-      <p className="about-kicker">Lang Explorer</p>
+      <p className="about-kicker">labsfordevs</p>
       <h1>See what a program is doing underneath the source.</h1>
       <p className="about-lead">
-        Lang Explorer is a place to write a small program, run it, and watch the pieces that
+        labsfordevs is a place to write a small program, run it, and watch the pieces that
         actually carry it out: the compiled class, the instructions, the stack, and the heap.
       </p>
 
@@ -16,14 +16,6 @@ export default function About() {
           <li>Run it and see the program output, the exit code, and how long it took.</li>
           <li>Inspect the class file, its bytecode, each thread’s stack, the shared heap, and an exception as it unwinds frames.</li>
         </ul>
-      </section>
-
-      <section>
-        <h2>Languages</h2>
-        <p>
-          Java is the language you can run today, at <a href="/java">/java</a>. Python, C++, C#, Go, and Rust
-          each have a path and will open in this same workspace when they are ready.
-        </p>
       </section>
 
       <section>

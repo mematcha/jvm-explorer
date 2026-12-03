@@ -1,14 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter } from 'react-router-dom';
 import App from '../App';
 
-function renderApp(path = '/java') {
+function renderApp() {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <Routes>
-        <Route path="/:language" element={<App />} />
-      </Routes>
+    <MemoryRouter>
+      <App />
     </MemoryRouter>,
   );
 }
@@ -29,14 +27,9 @@ describe('App', () => {
 
   it('opens the editor without login', () => {
     renderApp();
-    expect(screen.getByRole('button', { name: 'Lang Explorer' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Python' })).toHaveAttribute('href', '/python');
-    expect(screen.getByRole('link', { name: 'C++' })).toHaveAttribute('href', '/cpp');
-    expect(screen.getByRole('link', { name: 'Java' })).toHaveAttribute('href', '/java');
-    expect(screen.getByRole('link', { name: 'C#' })).toHaveAttribute('href', '/csharp');
-    expect(screen.getByRole('link', { name: 'Go' })).toHaveAttribute('href', '/go');
-    expect(screen.getByRole('link', { name: 'Rust' })).toHaveAttribute('href', '/rust');
-    expect(screen.getAllByRole('tooltip', { name: 'Coming Soon' })).toHaveLength(5);
+    expect(screen.getByRole('button', { name: 'labsfordevs' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Python' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Java' })).not.toBeInTheDocument();
     expect(screen.getByText('Main.java')).toBeInTheDocument();
     expect(screen.getByText('▶ Run')).toBeInTheDocument();
 
@@ -64,9 +57,14 @@ describe('App', () => {
     const files = screen.getByRole('button', { name: 'Files' });
     const ai = screen.getByRole('button', { name: 'AI' });
     const notes = screen.getByRole('button', { name: 'Notes' });
+    const generate = screen.getByRole('button', { name: 'Generate' });
     expect(files).toBeInTheDocument();
     expect(ai).toBeInTheDocument();
     expect(notes).toBeInTheDocument();
+    expect(generate).toBeInTheDocument();
+
+    fireEvent.click(generate);
+    expect(screen.getByRole('heading', { name: 'Generate' })).toBeInTheDocument();
 
     fireEvent.click(files);
     expect(screen.getByRole('heading', { name: 'Files' })).toBeInTheDocument();
